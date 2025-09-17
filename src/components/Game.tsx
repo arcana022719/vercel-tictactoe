@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Board from './Board';
 import './Game.css';
 import { useGame } from '../hooks/useGame';
+import WinOverlay from './WinOverlay';
 
 const Game: React.FC = () => {
   const { gameState, makeMove, resetGame, jumpTo, resetScores } = useGame();
@@ -15,6 +16,11 @@ const Game: React.FC = () => {
 
   return (
     <div className="game">
+      <WinOverlay
+        visible={!!gameState.winner}
+        winner={gameState.winner as 'X' | 'O' | null}
+        onPlayAgain={resetGame}
+      />
       <div className="game-info">
         <div className="status">{status}</div>
         {(gameState.gameOver || gameState.board.some(Boolean)) && (
